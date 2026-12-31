@@ -113,6 +113,8 @@ tfci upload --workspace=api-workspace --directory=./terraform
 ```
 Since the bind mount is between the host project root directory and container working directory, you can pass the the relative path to the configuration you wish to upload to HCP Terraform.
 
+If the workspace has a [Terraform working directory](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings#terraform-working-directory), HCP Terraform resolves it relative to the root of the uploaded configuration. Upload a directory that contains that path. For example, if the workspace working directory is `terraform` in the tree above, use `--directory=.` instead of `--directory=./terraform`. Otherwise HCP Terraform will look for `terraform` inside the uploaded `terraform` directory.
+
 ### Piping Json Output
 
 While executing Tfci within a Docker container, avoid the Docker `-it` flag, which allocates a pseudo-TTY connected to the container's stdin.
